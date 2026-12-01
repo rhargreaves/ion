@@ -50,7 +50,23 @@ else ()
     find_package(spdlog CONFIG REQUIRED)
 endif ()
 
-add_compile_options(-Wall -Wextra -Wpedantic -Werror)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
+add_compile_options(
+        -Wall -Wextra -Wpedantic -Werror
+        -Wmissing-designated-field-initializers
+        -Wmissing-field-initializers
+        -Wshadow
+        -Wundef
+        -Wold-style-cast
+        -Wnon-virtual-dtor
+        -Woverloaded-virtual
+        -Wnull-dereference
+        -Wdouble-promotion
+        -Wformat=2
+        -Wimplicit-fallthrough
+        -Wunused
+)
 
 add_subdirectory(lib)
 if (ION_WASM)

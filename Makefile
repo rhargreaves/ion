@@ -29,18 +29,29 @@ endif
 
 export VCPKG_BUILD_TYPE
 
-FMT_FILES := $(shell git ls-files \
+SRC_FILES := $(shell git ls-files \
 	'lib/**/*.cpp' 'lib/**/*.h' 'app/**/*.cpp' \
 	'app/**/*.h' 'wasm/**/*.cpp' 'wasm/**/*.h' \
 	'test/**/*.cpp' 'test/**/*.h')
 
 format-check:
-	clang-format --dry-run --Werror $(FMT_FILES)
+	clang-format --dry-run --Werror $(SRC_FILES)
 .PHONY: format-check
 
 format:
-	clang-format -i $(FMT_FILES)
+	clang-format -i $(SRC_FILES)
 .PHONY: format
+
+tidy:
+	clang-tidy -p $(BUILD_DIR) $(SRC_FILES)
+.PHONY: tidy
+
+tidy-fix:
+	clang-tidy --fix-errors -p $(BUILD_DIR) $(SRC_FILES)
+.PHONY: tidy-fix
+
+lint: format-check tidy
+.PHONY: lint
 
 build: check-vcpkg
 	cmake -DCMAKE_BUILD_TYPE=$(BUILD_TYPE) -S . -B $(BUILD_DIR) \
@@ -148,7 +159,7 @@ build-ci:
 		-v $(PWD)/vcpkg-binary-cache:/vcpkg-binary-cache \
 		-i $(TTY_ARG) \
 		ion \
-		make build test build-scratch-root-dir
+		make build test lint build-scratch-root-dir
 .PHONY: build-ci
 
 build-and-test-in-docker:
@@ -164,7 +175,7 @@ build-and-test-in-docker:
 		-v $(PWD):/workspace \
 		-i $(TTY_ARG) \
 		ion \
-		make bootstrap-vcpkg build test build-scratch-root-dir
+		make bootstrap-vcpkg build test lint build-scratch-root-dir
 .PHONY: build-and-test-in-docker
 
 check-vcpkg:

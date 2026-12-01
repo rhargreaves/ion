@@ -401,6 +401,7 @@ Http2ProcessResult Http2Connection::internal_process() {
                     case ReadPrefaceResult::ProtocolError:
                         return Http2ProcessResult::DiscardConnection;
                 }
+                [[fallthrough]];
             }
             case Http2ConnectionState::AwaitingFrame: {
                 if (try_read_frame()) {

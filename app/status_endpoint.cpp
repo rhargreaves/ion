@@ -24,7 +24,7 @@ void StatusEndpoint::add_status_endpoint(ion::Router& router) {
 
         const uint64_t total = stats.total_requests;
         const double avg_latency_ms =
-            total > 0 ? (double)stats.total_duration_us / total / 1000.0 : 0.0;
+            total > 0 ? static_cast<double>(stats.total_duration_us) / total / 1000.0 : 0.0;
 
         nlohmann::json status{
             {"version", std::string(ion::BUILD_VERSION)},

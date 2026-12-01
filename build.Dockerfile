@@ -1,6 +1,6 @@
 FROM ubuntu:26.04
 RUN apt-get update && apt-get install -y \
-    clang clang-tools libc++-dev libc++abi-dev \
+    clang clang-tools clang-format clang-tidy libc++-dev libc++abi-dev \
     build-essential \
     libssl-dev \
     linux-libc-dev \
