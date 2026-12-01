@@ -29,14 +29,16 @@ endif
 
 export VCPKG_BUILD_TYPE
 
-SRC_FILES := $(shell git ls-files \
+GIT_LS := git -c safe.directory='*' ls-files
+
+SRC_FILES := $(shell $(GIT_LS) \
 	'lib/**/*.cpp' 'lib/**/*.h' 'app/**/*.cpp' \
 	'app/**/*.h' 'wasm/**/*.cpp' 'wasm/**/*.h' \
 	'test/**/*.cpp' 'test/**/*.h')
 
 # clang-tidy needs a compile command, which only exists for translation units.
 # Headers are checked through the .cpp that include them.
-TIDY_FILES := $(shell git ls-files \
+TIDY_FILES := $(shell $(GIT_LS) \
 	'lib/**/*.cpp' 'app/**/*.cpp' 'wasm/**/*.cpp' 'test/**/*.cpp')
 
 format-check:
