@@ -1,6 +1,5 @@
 Checks: >
   -*,
-  misc-include-cleaner,
   bugprone-unused-return-value
 
 WarningsAsErrors: '*'

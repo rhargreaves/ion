@@ -34,6 +34,11 @@ SRC_FILES := $(shell git ls-files \
 	'app/**/*.h' 'wasm/**/*.cpp' 'wasm/**/*.h' \
 	'test/**/*.cpp' 'test/**/*.h')
 
+# clang-tidy needs a compile command, which only exists for translation units.
+# Headers are checked through the .cpp that include them.
+TIDY_FILES := $(shell git ls-files \
+	'lib/**/*.cpp' 'app/**/*.cpp' 'wasm/**/*.cpp' 'test/**/*.cpp')
+
 format-check:
 	clang-format --dry-run --Werror $(SRC_FILES)
 .PHONY: format-check
@@ -43,11 +48,11 @@ format:
 .PHONY: format
 
 tidy:
-	clang-tidy -p $(BUILD_DIR) $(SRC_FILES)
+	clang-tidy -p $(BUILD_DIR) $(TIDY_FILES)
 .PHONY: tidy
 
 tidy-fix:
-	clang-tidy --fix-errors -p $(BUILD_DIR) $(SRC_FILES)
+	clang-tidy --fix-errors -p $(BUILD_DIR) $(TIDY_FILES)
 .PHONY: tidy-fix
 
 lint: format-check tidy

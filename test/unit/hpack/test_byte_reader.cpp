@@ -33,13 +33,13 @@ TEST_CASE("ByteReader") {
 
     SECTION ("has bytes returns false if end of data") {
         ByteReader br{data};
-        br.read_bytes(3);
+        REQUIRE(br.read_bytes(3).has_value());
         REQUIRE_FALSE(br.has_bytes());
     }
 
     SECTION ("has bytes returns true if data available") {
         ByteReader br{data};
-        br.read_bytes(2);
+        REQUIRE(br.read_bytes(2).has_value());
         REQUIRE(br.has_bytes());
     }
 

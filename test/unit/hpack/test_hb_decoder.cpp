@@ -326,10 +326,10 @@ TEST_CASE("headers: dynamic table management") {
     const auto hdr_bytes4 = encoder.encode({{"x-fo4", "ba4"}});  // 40
 
     SECTION ("evicts headers when max size reached") {
-        decoder.decode(hdr_bytes1);
-        decoder.decode(hdr_bytes2);
-        decoder.decode(hdr_bytes3);
-        decoder.decode(hdr_bytes4);
+        REQUIRE(decoder.decode(hdr_bytes1).has_value());
+        REQUIRE(decoder.decode(hdr_bytes2).has_value());
+        REQUIRE(decoder.decode(hdr_bytes3).has_value());
+        REQUIRE(decoder.decode(hdr_bytes4).has_value());
 
         REQUIRE(dynamic_table.count() == 3);
         REQUIRE(dynamic_table.get(0).name == "x-fo4");
@@ -338,20 +338,20 @@ TEST_CASE("headers: dynamic table management") {
     }
 
     SECTION ("evicts headers when new max size received") {
-        decoder.decode(hdr_bytes1);
+        REQUIRE(decoder.decode(hdr_bytes1).has_value());
         REQUIRE(dynamic_table.count() == 1);
         REQUIRE(dynamic_table.size() == 40);
 
-        decoder.decode(hdr_bytes2);
+        REQUIRE(decoder.decode(hdr_bytes2).has_value());
         REQUIRE(dynamic_table.count() == 2);
         REQUIRE(dynamic_table.size() == 80);
 
-        decoder.decode(hdr_bytes3);
+        REQUIRE(decoder.decode(hdr_bytes3).has_value());
         REQUIRE(dynamic_table.count() == 3);
         REQUIRE(dynamic_table.size() == 120);
 
         constexpr auto resize_table_to_80 = std::to_array<uint8_t>({0x3f, 0x3a});
-        decoder.decode(resize_table_to_80);
+        REQUIRE(decoder.decode(resize_table_to_80).has_value());
         REQUIRE(dynamic_table.count() == 2);
         REQUIRE(dynamic_table.size() == 80);
     }
